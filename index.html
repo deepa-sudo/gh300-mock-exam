@@ -11,7 +11,7 @@
 <meta name="author" content="GH-300 Prep">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="googlebot" content="index, follow">
-<link rel="canonical" href="https://YOUR-USERNAME.github.io/gh300-mock-exam/">
+<link rel="canonical" href="https://deepa-sudo.github.io/gh300-mock-exam/">
 <meta name="theme-color" content="#ffe3dc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1512" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -20,13 +20,19 @@
 <meta name="google-site-verification" content="XXXXXXXX">
 <meta name="msvalidate.01" content="XXXXXXXX"> -->
 
+<!-- ===== Visitor analytics: paste ONE tracking code below (see README) =====
+Google Analytics 4 example – replace G-XXXXXXXXXX with your Measurement ID, then remove the comment markers:
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+-->
+
 <!-- ===== Open Graph (Facebook, LinkedIn, WhatsApp) ===== -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GH-300 Prep">
 <meta property="og:title" content="GH-300 Mock Exam – Free GitHub Copilot Certification Practice Test">
 <meta property="og:description" content="160+ practice questions, timed mock exam, instant explanations and a study plan for the GitHub Copilot (GH-300) certification.">
-<meta property="og:url" content="https://YOUR-USERNAME.github.io/gh300-mock-exam/">
-<meta property="og:image" content="https://YOUR-USERNAME.github.io/gh300-mock-exam/og-image.png">
+<meta property="og:url" content="https://deepa-sudo.github.io/gh300-mock-exam/">
+<meta property="og:image" content="https://deepa-sudo.github.io/gh300-mock-exam/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="GH-300 Mock Exam – GitHub Copilot certification practice test">
@@ -36,7 +42,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GH-300 Mock Exam – Free GitHub Copilot Practice Test">
 <meta name="twitter:description" content="Timed mock exam, practice mode with explanations and curated study links for GH-300.">
-<meta name="twitter:image" content="https://YOUR-USERNAME.github.io/gh300-mock-exam/og-image.png">
+<meta name="twitter:image" content="https://deepa-sudo.github.io/gh300-mock-exam/og-image.png">
 <meta name="twitter:image:alt" content="GH-300 Mock Exam">
 
 <!-- ===== Icons & app manifest ===== -->
@@ -52,8 +58,8 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://YOUR-USERNAME.github.io/gh300-mock-exam/#website",
-      "url": "https://YOUR-USERNAME.github.io/gh300-mock-exam/",
+      "@id": "https://deepa-sudo.github.io/gh300-mock-exam/#website",
+      "url": "https://deepa-sudo.github.io/gh300-mock-exam/",
       "name": "GH-300 Prep",
       "description": "Free GH-300 GitHub Copilot certification mock exam and study guide.",
       "inLanguage": "en"
@@ -61,7 +67,7 @@
     {
       "@type": "LearningResource",
       "name": "GH-300 GitHub Copilot Mock Exam",
-      "url": "https://YOUR-USERNAME.github.io/gh300-mock-exam/",
+      "url": "https://deepa-sudo.github.io/gh300-mock-exam/",
       "learningResourceType": ["Practice test", "Quiz"],
       "educationalLevel": "Intermediate",
       "teaches": ["Responsible AI", "GitHub Copilot plans and features", "How Copilot works and handles data", "Prompt engineering", "Developer productivity and testing with Copilot", "Privacy, content exclusions and safeguards"],
@@ -135,6 +141,7 @@ h2{font-weight:800;font-size:22px;line-height:1.2;margin:0 0 12px}
       <a href="#exam">Mock exam</a>
       <a href="#study">Study material</a>
       <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -329,6 +336,11 @@ select,input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:6p
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
 .faq summary{cursor:pointer;font-weight:600;padding:14px 18px;min-height:44px;list-style-position:inside}
 .faq details p{margin:0;padding:0 18px 16px;color:var(--mute)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:20px 32px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.contact .mail{font-size:clamp(17px,2vw,21px);font-weight:800;word-break:break-all}
+.contact ul{margin:0;padding-left:18px;font-size:15px}.contact li{margin:4px 0}
+.contact .btn{text-decoration:none;display:inline-flex;align-items:center}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}.contact .btn{justify-self:start}}
 </style>
 <div class="extras" id="extras">
   <section id="study" class="wrap" aria-labelledby="studyH">
@@ -362,12 +374,30 @@ select,input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:6p
     <details><summary>Is this mock exam free?</summary><p>Yes. The mock exam, practice mode and study links are free and run in your browser. Your progress is saved only on your device.</p></details>
     <details><summary>What should I study for GH-300?</summary><p>Start with the official GH-300 study guide and the GitHub Copilot Fundamentals Part 1 and Part 2 learning paths on Microsoft Learn, then use this mock exam to find weak domains.</p></details>
   </section>
+
+  <section id="contact" class="wrap" aria-labelledby="contactH">
+    <div class="sec-h"><h2 id="contactH">Contact us</h2><p>Found a wrong answer, have a question idea, or want to say thanks? Get in touch.</p></div>
+    <div class="contact">
+      <div>
+        <p class="small" style="margin:0 0 4px">Email</p>
+        <a class="mail" href="mailto:deepurani231095@gmail.com?subject=GH-300%20Mock%20Exam">deepurani231095@gmail.com</a>
+        <p class="small" style="margin:10px 0 0">I usually reply within a few days.</p>
+      </div>
+      <ul>
+        <li><b>Report a wrong answer:</b> include the question text and the answer you think is right, with a link to the docs if you have one.</li>
+        <li><b>Suggest a topic:</b> tell me which GH-300 area you'd like more questions on.</li>
+        <li><b>Feedback:</b> anything that would make the site more useful.</li>
+      </ul>
+      <a class="btn pri" href="mailto:deepurani231095@gmail.com?subject=GH-300%20Mock%20Exam">Send an email</a>
+    </div>
+  </section>
 </div>
 </main>
 
 <footer class="site-f" id="siteFooter">
   <div class="wrap small">
     <p>GH-300 Prep is an independent study aid. It is not affiliated with, endorsed by or sponsored by GitHub or Microsoft. GitHub Copilot is a trademark of GitHub, Inc. Questions are for practice only and do not guarantee exam results.</p>
+    <p>Contact: <a href="mailto:deepurani231095@gmail.com">deepurani231095@gmail.com</a></p>
     <p>Always check answers against the <a href="https://docs.github.com/en/copilot" target="_blank" rel="noopener">official GitHub Copilot docs</a>; Copilot changes often.</p>
   </div>
 </footer>
