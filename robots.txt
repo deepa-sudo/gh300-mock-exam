@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://deepa-sudo.github.io/gh300-mock-exam/sitemap.xml
