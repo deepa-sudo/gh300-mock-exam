@@ -20,12 +20,13 @@
 <meta name="google-site-verification" content="XXXXXXXX">
 <meta name="msvalidate.01" content="XXXXXXXX"> -->
 
-<!-- ===== Visitor analytics: paste ONE tracking code below (see README) ===== 
-Google Analytics 4 example – replace G-XXXXXXXXXX with your Measurement ID, then remove the comment markers:-->
+<!-- ===== Visitor analytics: paste ONE tracking code below (see README) =====
+Google Analytics 4 example – replace G-XXXXXXXXXX with your Measurement ID, then remove the comment markers:
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+-->
 <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-M6KCWDNK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','GTM-M6KCWDNK');</script>
-
-
 
 <!-- ===== Open Graph (Facebook, LinkedIn, WhatsApp) ===== -->
 <meta property="og:type" content="website">
@@ -429,6 +430,11 @@ const STUDY=[
   links:[["Search docs: content exclusion","https://docs.github.com/en/search?query=content+exclusion"],["Search docs: suggestions matching public code","https://docs.github.com/en/search?query=suggestions+matching+public+code"],["Search docs: troubleshooting Copilot","https://docs.github.com/en/search?query=troubleshooting+copilot"]]}
 ];
 const L="ABCDEFGH",$=id=>document.getElementById(id);
+/* ===== Google Analytics events =====
+   Sends nothing until the GA4 tag in <head> is switched on. Event names follow GA4 rules (snake_case, max 40 chars). */
+function logEvent(name,params){try{if(typeof gtag==="function")gtag("event",name,params||{})}catch(e){}}
+let startSrc="start_button";
+const modeName=m=>({exam:"mock_exam",practice:"practice",wrong:"wrong_answers"}[m]||m);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 BANK.forEach((q,i)=>q.id=i);
@@ -440,7 +446,7 @@ $("domCards").innerHTML=DOMS.map((d,i)=>{const n=BANK.filter(q=>q.d===i+1).lengt
   return `<article class="dom"><h3><span>${i+1}</span>${esc(d)}</h3><div class="small">${n} practice questions</div><ul>${s.topics.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><div class="links">${s.links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div><button class="btn ghost prac" data-d="${i+1}">Practice this domain</button></article>`}).join("");
 $("domCards").addEventListener("click",e=>{const b=e.target.closest(".prac");if(!b)return;const d=+b.dataset.d;
   doms=new Set([d]);document.querySelectorAll("#domList input").forEach(x=>x.checked=+x.dataset.d===d);
-  mode="practice";document.querySelectorAll(".mode").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m==="practice"));refreshStart();start("practice")});
+  mode="practice";document.querySelectorAll(".mode").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m==="practice"));refreshStart();startSrc="domain_card";start("practice")});
 function wrongIds(){return store.get("gh300_wrong",[]).filter(i=>BANK[i])}
 function refreshStart(){
   const w=wrongIds().length;$("wrongInfo").textContent=w?w+" question"+(w>1?"s":"")+" you got wrong before.":"Nothing here yet. Questions you miss are saved here.";
@@ -462,14 +468,18 @@ function start(m,ids){
   const qs=shuffle(pool).slice(0,ids?pool.length:n);
   const sh=$("shuf").checked;
   S={mode:m==="exam"?"exam":"practice",items:qs.map(q=>({id:q.id,ord:sh&&!q.o.some(o=>/of the above/i.test(o))?shuffle(q.o.map((_,i)=>i)):q.o.map((_,i)=>i),sel:[],flag:false,checked:false})),i:0,
-     end:m==="exam"&&+$("mins").value?Date.now()+ +$("mins").value*60000:0,done:false};
+     end:m==="exam"&&+$("mins").value?Date.now()+ +$("mins").value*60000:0,done:false,t0:Date.now(),
+     kind:ids?"retry_missed":modeName(m)};
+  logEvent("mock_exam_start",{exam_mode:S.kind,question_count:S.items.length,time_limit_min:S.end?+$("mins").value:0,
+    domains:doms.size===6?"all":[...doms].map(d=>DOMS[d-1]).join(", "),start_source:ids?"retry_button":startSrc});
+  startSrc="start_button";
   save();show("examView");render();startTimer();
 }
 function save(){store.set("gh300_session",S&&!S.done?S:null)}
 function show(v){["startView","examView","resultView"].forEach(x=>$(x).classList.toggle("hide",x!==v));
   const inExam=v==="examView";["extras","siteHeader","siteFooter"].forEach(x=>$(x).classList.toggle("hide",inExam));scrollTo(0,0)}
 function startTimer(){clearInterval(tick);if(!S.end){$("timer").textContent="";return}
-  const f=()=>{const ms=S.end-Date.now();if(ms<=0){clearInterval(tick);finish();return}
+  const f=()=>{const ms=S.end-Date.now();if(ms<=0){clearInterval(tick);finish("time_up");return}
     const m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60;$("timer").textContent=m+":"+String(s).padStart(2,"0");$("timer").classList.toggle("low",ms<300000)};f();tick=setInterval(f,1000)}
 function cur(){return S.items[S.i]}
 function render(){
@@ -508,7 +518,7 @@ $("check").onclick=()=>{const it=cur();if(!it.sel.length)return;it.checked=true;
 $("flag").onclick=()=>{cur().flag=!cur().flag;save();render()};
 $("grid").addEventListener("click",e=>{const b=e.target.closest(".cell");if(b)go(+b.dataset.k)});
 $("submit").onclick=askSubmit;
-$("quit").onclick=()=>{clearInterval(tick);save();show("startView");refreshStart()};
+$("quit").onclick=()=>{clearInterval(tick);logEvent("mock_exam_exit",{exam_mode:S.kind||S.mode,question_count:S.items.length,answered_count:S.items.filter(x=>x.sel.length).length,on_question:S.i+1});save();show("startView");refreshStart()};
 function track(it){let w=new Set(store.get("gh300_wrong",[]));isRight(it)?w.delete(it.id):w.add(it.id);store.set("gh300_wrong",[...w])}
 function askSubmit(){const left=S.items.filter(x=>!x.sel.length).length,fl=S.items.filter(x=>x.flag).length;
   if(S.mode==="practice"){finish();return}
@@ -517,7 +527,7 @@ let dlgFn=null;
 function openDlg(t,b,fn){$("dlgT").textContent=t;$("dlgB").textContent=b;dlgFn=fn;$("dlgYes").classList.toggle("hide",!fn);$("dlg").classList.remove("hide");(fn?$("dlgYes"):$("dlgNo")).focus()}
 $("dlgNo").onclick=()=>$("dlg").classList.add("hide");
 $("dlgYes").onclick=()=>{$("dlg").classList.add("hide");dlgFn&&dlgFn()};
-function finish(){clearInterval(tick);S.done=true;
+function finish(reason){clearInterval(tick);S.done=true;
   S.items.forEach(it=>{if(S.mode==="exam"||it.sel.length)track(it)});
   store.set("gh300_session",null);
   const tot=S.items.length,ok=S.items.filter(isRight).length,pct=ok/tot,scaled=Math.round(pct*1000);
@@ -528,6 +538,11 @@ function finish(){clearInterval(tick);S.done=true;
   $("domRes").innerHTML=DOMS.map((d,i)=>{const xs=S.items.filter(x=>BANK[x.id].d===i+1);if(!xs.length)return"";const c=xs.filter(isRight).length;
     return `<div class="drow"><span>${esc(d)}</span><span>${c}/${xs.length}</span><div class="b"><i style="width:${100*c/xs.length}%"></i></div></div>`}).join("");
   revFilter="no";document.querySelectorAll("#revF button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===revFilter));
+  const answered=S.items.filter(x=>x.sel.length).length;
+  logEvent("mock_exam_complete",{exam_mode:S.kind||S.mode,question_count:tot,answered_count:answered,correct_count:ok,
+    score:scaled,percent:Math.round(pct*100),result:pass?"pass":"fail",end_reason:typeof reason==="string"?reason:"submitted",
+    time_used_min:S.t0?Math.round((Date.now()-S.t0)/60000):0});
+  DOMS.forEach((d,i)=>{const xs=S.items.filter(x=>BANK[x.id].d===i+1);if(xs.length)logEvent("mock_exam_domain_score",{exam_mode:S.kind||S.mode,domain:d,question_count:xs.length,correct_count:xs.filter(isRight).length,percent:Math.round(100*xs.filter(isRight).length/xs.length)})});
   renderReview();show("resultView");
 }
 function renderReview(){
@@ -541,12 +556,15 @@ $("revF").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
 $("again").onclick=()=>{show("startView");refreshStart()};
 $("retryWrong").onclick=()=>{const ids=S.items.filter(x=>!isRight(x)).map(x=>x.id);if(!ids.length){openDlg("Nothing missed","You got every question right.",null);return}start("practice",ids)};
 $("go").onclick=()=>start(mode);
-$("resume").onclick=()=>{const s=store.get("gh300_session",null);if(!s)return;S=s;show("examView");render();startTimer()};
+$("resume").onclick=()=>{const s=store.get("gh300_session",null);if(!s)return;S=s;logEvent("mock_exam_resume",{exam_mode:S.kind||S.mode,question_count:S.items.length});show("examView");render();startTimer()};
 document.addEventListener("keydown",e=>{if($("examView").classList.contains("hide")||!$("dlg").classList.contains("hide"))return;if(e.target.matches("input,select,textarea"))return;
   const it=cur();if(/^[1-8]$/.test(e.key)){const k=+e.key-1;if(it.ord[k]!==undefined)choose(it.ord[k])}
   else if(e.key==="ArrowRight")go(S.i+1);else if(e.key==="ArrowLeft")go(S.i-1);
   else if(e.key==="f"||e.key==="F")$("flag").click();
   else if(e.key==="Enter"&&!e.target.closest("button")){if(S.mode==="practice"&&!it.checked&&it.sel.length)$("check").click();else $("next").click()}});
+document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href");
+  if(h.startsWith("mailto:"))logEvent("contact_email_click",{location:a.closest("footer")?"footer":"contact_section"});
+  else if(a.closest("#study")&&/^https?:/.test(h))logEvent("study_link_click",{link_text:a.textContent.replace("↗","").trim().slice(0,100),link_url:h});});
 refreshStart();
 }
 </script>
