@@ -1,103 +1,143 @@
-# GH-300 Mock Exam – how to publish this site
+# GH-300 Mock Exam: GitHub Copilot Certification Prep
 
-A free, static website: no server, no database, no build step. Everything runs in the visitor's browser.
+**▶ Live site: https://deepa-sudo.github.io/gh300-mock-exam/**
 
-## What's in the folder
+A free mock exam and study guide for the **GitHub Copilot certification (Exam GH-300)**: 161 practice questions, a 100-minute timed mode, practice mode with explanations, and scores for each domain.
 
-| File | What it does |
+> Not affiliated with GitHub or Microsoft. Exam details below come from the official Microsoft Learn pages (checked December 2026). Copilot and the exam change often, so always confirm with the [official study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-300).
+
+---
+
+## About the exam
+
+| | |
 |---|---|
-| `index.html` | The whole site: mock exam, practice mode, study material, FAQ, all SEO tags |
-| `og-image.png` | Preview picture shown when the link is shared on WhatsApp, LinkedIn, X |
-| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Browser-tab and phone icons |
-| `site.webmanifest` | Lets people "Add to Home screen" on phones |
-| `robots.txt` | Tells Google it may crawl the site and where the sitemap is |
-| `sitemap.xml` | List of pages for search engines |
-| `404.html` | Friendly "page not found" page |
-| `.nojekyll` | Tells GitHub Pages to serve files as they are |
+| **Exam code** | GH-300 |
+| **Certification** | GitHub Copilot |
+| **Level** | Intermediate |
+| **Duration** | 100 minutes (proctored; may include interactive questions) |
+| **Passing score** | 700 out of 1000 (scaled) |
+| **Languages** | English, Spanish, Portuguese (Brazil), Korean, Japanese |
+| **Price** | Depends on the country you take it in. Check the certification page when booking |
+| **Delivered by** | Pearson VUE: online or at a test center |
+| **Validity** | 2 years (GitHub certifications) |
+| **Who it's for** | Developers, DevOps engineers, app makers and technology managers |
+
+**Expected background:** you know GitHub basics, can work in at least one programming language, and have used GitHub Copilot hands-on.
+
+**Exam content:** questions mostly cover features that are generally available, plus some widely used Preview features. The skills list was last updated on **7 August 2026**.
 
 ---
 
-## Step 1 – Put in your real web address (2 minutes)
+## What the exam covers
 
-The files contain the placeholder **`https://deepa-sudo.github.io/gh300-mock-exam/`**.
+| # | Domain | Weight |
+|---|---|---|
+| 1 | Use GitHub Copilot responsibly | 15–20% |
+| 2 | Use GitHub Copilot features | 25–30% |
+| 3 | Understand GitHub Copilot data and architecture | 10–15% |
+| 4 | Apply prompt engineering and context crafting | 10–15% |
+| 5 | Improve developer productivity with GitHub Copilot | 10–15% |
+| 6 | Configure privacy, content exclusions, and safeguards | 10–15% |
 
-- Using GitHub Pages with a repo called `gh300-mock-exam`? Just replace `deepa-sudo` with your GitHub username.
-- Using Netlify, Vercel or your own domain? Replace the whole placeholder with your real address (keep the `/` at the end).
+### 1. Use GitHub Copilot responsibly (15–20%)
+- Risks and limitations of generative AI, ethical use, possible harms and how to reduce them
+- Checking AI output before you trust it, and using Copilot responsibly
 
-Replace it in **3 files**: `index.html` (about 10 places), `robots.txt`, `sitemap.xml`.
-In VS Code: **Ctrl+Shift+H** (Find & Replace in files) → paste the placeholder → type your URL → **Replace All**.
+### 2. Use GitHub Copilot features (25–30%), the biggest domain
+- **In the IDE:** turning Copilot on; inline suggestions, chat, CLI and agent mode; content exclusions
+- **Copilot CLI:** what it is, how to install it, key commands, interactive sessions, scripts and file handling
+- **Features:** Agent Mode, Copilot Edits, MCP, agent sessions and sub-agents, code review, Spaces, Spark, pull request summaries, instructions files, prompt files, chat commands and limits
+- **Organization settings:** policies, code review policies, which features each plan has, audit log events, managing subscriptions through the REST API
+- **Plans:** Free, Pro, Pro+, Business and Enterprise: who each is for and what each includes
 
----
+### 3. Understand GitHub Copilot data and architecture (10–15%)
+- How your data is used, shared and processed
+- How a prompt becomes a suggestion: gathering context → building the prompt → proxy filtering → the model → post-processing
+- The life cycle of a code suggestion, and the limits of LLMs and Copilot
 
-## Step 2 – Publish (pick ONE option)
+### 4. Apply prompt engineering and context crafting (10–15%)
+- How to structure a prompt and choose the right context
+- Zero-shot and few-shot prompting; best practices
+- Chat participants (`@workspace`), chat variables (`#file`), slash commands (`/explain`, `/fix`, `/tests`) and chat history
 
-### Option A: GitHub Pages (free, recommended)
+### 5. Improve developer productivity with GitHub Copilot (10–15%)
+- Generating, refactoring and documenting code; learning a new language; creating sample data; modernizing legacy code
+- Unit and integration tests, edge cases, assertions, security and performance suggestions
 
-1. Sign in at github.com → click **+** (top right) → **New repository**.
-2. Name it `gh300-mock-exam`, set it to **Public**, click **Create repository**.
-3. On the new repo page click **uploading an existing file**, drag in **all files from this folder** (including `.nojekyll`; on Windows/Mac turn on "show hidden files" to see it), then click **Commit changes**.
-   - Or from a terminal inside this folder:
-     ```bash
-     git init
-     git add .
-     git commit -m "GH-300 mock exam site"
-     git branch -M main
-     git remote add origin https://github.com/deepa-sudo/gh300-mock-exam.git
-     git push -u origin main
-     ```
-4. In the repo go to **Settings → Pages**. Under *Build and deployment* choose **Deploy from a branch**, branch **main**, folder **/ (root)** → **Save**.
-5. Wait 1–2 minutes. Your site is live at `https://deepa-sudo.github.io/gh300-mock-exam/`.
-
-To update later: edit the file on GitHub (pencil icon) or push again. The site refreshes in about a minute.
-
-### Option B: Netlify Drop (no account setup, 1 minute)
-
-1. Open https://app.netlify.com/drop
-2. Drag this whole folder onto the page. You get a live link immediately.
-3. Sign up (free) to keep it, then **Site configuration → Change site name** to something like `gh300-mock-exam` → your URL becomes `https://gh300-mock-exam.netlify.app/`.
-4. Put that URL into Step 1 and drag the folder again to redeploy.
-
-### Option C: Vercel
-
-1. Push the folder to a GitHub repo (Option A steps 1–3).
-2. Go to https://vercel.com/new → import that repo → **Framework preset: Other** → **Deploy**.
-
-### Optional: your own domain (e.g. `gh300prep.in`)
-
-Buy a domain (GoDaddy, Namecheap, Hostinger, etc.).
-- GitHub Pages: **Settings → Pages → Custom domain** → enter it, then at your domain provider add the DNS records GitHub shows you. Tick **Enforce HTTPS**.
-- Netlify/Vercel: **Domains → Add domain** and follow the DNS instructions.
-Then redo Step 1 with the new domain.
+### 6. Configure privacy, content exclusions, and safeguards (10–15%)
+- Content exclusions: who can set them, what they can and can't do, how long changes take to apply
+- Editor settings, who owns Copilot's output, and its limits
+- The public code matching (duplication) filter
+- Troubleshooting missing suggestions and exclusions that don't work
 
 ---
 
-## Step 3 – Get found on Google (SEO after launch)
+## Study material
 
-1. **Google Search Console** – https://search.google.com/search-console
-   - Add property → **URL prefix** → paste your site URL.
-   - Verify with the **HTML tag** method: copy the `<meta name="google-site-verification" ...>` tag, paste it in `index.html` where the comment says *"Paste your Google Search Console / Bing verification tags here"*, re-upload, click **Verify**.
-   - Left menu **Sitemaps** → enter `sitemap.xml` → **Submit**.
-   - **URL Inspection** → paste your home URL → **Request indexing**.
-2. **Bing Webmaster Tools** – https://www.bing.com/webmasters → "Import from Google Search Console" (one click). This also covers DuckDuckGo and Yahoo.
-3. **Test your tags**
-   - Rich results (FAQ / structured data): https://search.google.com/test/rich-results
-   - Social preview: https://www.opengraph.xyz or LinkedIn Post Inspector https://www.linkedin.com/post-inspector/
-   - Speed & SEO score: https://pagespeed.web.dev
-4. **Get your first visitors / backlinks** – share the link on LinkedIn, in r/GithubCopilot, dev.to, Hashnode, Microsoft Tech Community, and in your study groups. Links from other sites are the biggest ranking factor after content.
-5. When you add or change questions, update `<lastmod>` in `sitemap.xml` to the new date.
+### Official (start here)
+- 📘 [GH-300 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-300): the exact list of skills measured
+- 🎓 [GitHub Copilot Fundamentals, Part 1](https://learn.microsoft.com/training/paths/copilot/): free learning path
+- 🎓 [GitHub Copilot Fundamentals, Part 2](https://learn.microsoft.com/training/paths/gh-copilot-2/): Agent Mode, MCP and advanced features
+- 📝 [Certification page](https://learn.microsoft.com/credentials/certifications/github-copilot): booking, price and a free official practice assessment
+- 🖥️ [Exam sandbox](https://aka.ms/examdemo): try the exam interface before test day
 
-Indexing usually takes a few days to two weeks for a new site.
+### By domain
+| Domain | Resources |
+|---|---|
+| Responsible AI | [Responsible AI with GitHub Copilot](https://learn.microsoft.com/training/modules/responsible-ai-with-github-copilot/) |
+| Features & plans | [Plans for GitHub Copilot](https://docs.github.com/copilot/about-github-copilot/plans-for-github-copilot) · [Copilot docs](https://docs.github.com/en/copilot) |
+| Data & architecture | [GitHub Trust Center](https://github.com/trust-center) |
+| Prompt engineering | [Prompt engineering for Copilot Chat](https://docs.github.com/copilot/using-github-copilot/copilot-chat/prompt-engineering-for-copilot-chat) |
+| Productivity | [Developer use cases for AI with Copilot](https://learn.microsoft.com/training/modules/developer-use-cases-for-ai-with-github-copilot/) |
+| Testing | [Develop unit tests using Copilot tools](https://learn.microsoft.com/training/modules/develop-unit-tests-using-github-copilot-tools/) |
+| Privacy & safeguards | [Content exclusion](https://docs.github.com/copilot/managing-copilot/configuring-and-auditing-content-exclusion) |
 
-## SEO already built in
+---
 
-- Title (under 70 chars of keywords up front), meta description, keywords, canonical URL, robots and googlebot tags
-- Open Graph + Twitter/X card tags with a 1200×630 preview image
-- JSON-LD structured data: `WebSite`, `LearningResource` (aligned to the GH-300 certification) and `FAQPage`
-- One `<h1>`, clear `<h2>`/`<h3>` headings, semantic `<header>/<main>/<footer>/<nav>`, skip link, descriptive link text
-- `robots.txt`, `sitemap.xml`, web manifest, favicons, `theme-color`, mobile-friendly responsive layout, light/dark mode
-- Fast: single file, no frameworks, fonts preconnected
+## Facts worth memorizing
 
-## Before you go public
+- **Passing score:** 700 / 1000
+- **Content exclusions** take **up to 30 minutes** to apply. They're set in repository, organization or enterprise settings, and they **aren't available on Copilot Individual/Pro**, so you need Business or Enterprise.
+- **Excluded files** get no suggestions and aren't used as context. Copilot can still see their contents if code that isn't excluded refers to them.
+- **Business & Enterprise data:** prompts and suggestions are kept for up to **28 days** (IDE code completions aren't kept at all); user engagement data is kept for **2 years**. Business and Enterprise data isn't used to train the model.
+- **Public code filter:** blocks suggestions of about **150 characters** that match public code. It's set in org or enterprise **Settings → Copilot → Policies**. Leaving it on is a condition of GitHub's **IP indemnity**.
+- **Knowledge bases** were an Enterprise feature; check whether **Spaces** have replaced them in the current docs.
+- **Audit logs** track admin activity such as policy and setting changes and seat assignments, *not* individual suggestions.
+- **CLI:** the older `gh copilot suggest` / `gh copilot explain` (aliases `ghcs` / `ghce`) vs the newer standalone **Copilot CLI** (`npm install -g @github/copilot`). Know both.
+- **Prompting:** be clear, specific and short; give examples (few-shot); keep related files open; use `@workspace`, `#file` and slash commands.
 
-- The footer says the site is independent and not affiliated with GitHub/Microsoft – keep it.
-- Only publish questions you have the right to share. Microsoft's exam rules forbid sharing real exam questions ("brain dumps"), and question banks copied from paid courses or PDFs may be someone else's copyright. If you're unsure where the questions in your PDF came from, rewrite them in your own words first.
+---
+
+## Using the mock exam
+
+| Mode | What it does |
+|---|---|
+| **Mock exam** | Random questions, a 100-minute timer, answers revealed only after you submit. Scored out of 1000 with a breakdown by domain. |
+| **Practice** | Check each answer as you go and see the explanation. |
+| **My wrong answers** | Repeats every question you've missed until you get it right. |
+| **Practice this domain** | One-click practice for a single domain, from the study material section. |
+
+Extras: flag questions for review, keyboard shortcuts (`1–5` choose, `←` `→` move, `F` flag, `Enter` check/next), and progress saved in your browser.
+
+**Note:** a few questions have disputed or outdated answers. These show a **"Check this"** note explaining the issue. The 2026 exam update added newer topics (Copilot CLI, Spaces, Spark, sub-agents, instructions and prompt files) that this question bank covers only lightly, so study them from the official docs.
+
+### Suggested 4-week plan
+1. **Week 1:** read the study guide, finish Fundamentals Part 1, and take one mock exam as a baseline.
+2. **Week 2:** finish Part 2, then use practice mode domain by domain, weakest first.
+3. **Week 3:** try Chat, the CLI, Agent Mode and content exclusions in a real project, and redo your wrong answers.
+4. **Week 4:** take 2–3 full timed mock exams plus the official practice assessment. Book when you score a steady 800+.
+
+---
+
+## Exam-day tips
+- Register with a **personal Microsoft account** (Microsoft recommends this over a work or school account).
+- Try the **exam sandbox** first so the interface feels familiar.
+- For online exams: test your system ahead of time, clear your desk, and keep a photo ID ready.
+- Read every "Choose two/three" carefully: you need *all* of the correct answers to get the point.
+- Flag hard questions and come back to them; don't let one question eat your time.
+
+---
+
+## Disclaimer
+This is an independent study aid. It is not affiliated with, endorsed by or sponsored by GitHub or Microsoft. GitHub Copilot is a trademark of GitHub, Inc. Questions are for practice only and don't guarantee exam results.
